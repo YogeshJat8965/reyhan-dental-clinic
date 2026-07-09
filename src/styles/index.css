@@ -1,0 +1,402 @@
+/* ============================================
+   Global Styles & Design System
+   Reyhan Dental Clinic — Premium Website
+   ============================================ */
+
+/* ---- Google Fonts Import ---- */
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700&display=swap');
+
+/* ---- CSS Custom Properties (Design Tokens) ---- */
+:root {
+  /* === Colors — Primary (from Logo) === */
+  --color-primary-navy: #0A1F44;
+  --color-primary-navy-light: #122D5E;
+  --color-primary-navy-dark: #060F22;
+  --color-primary-teal: #007B8A;
+  --color-primary-teal-light: #009BAD;
+  --color-primary-teal-dark: #005F6B;
+  
+  /* === Colors — Accent === */
+  --color-accent-cyan: #00C9DB;
+  --color-accent-cyan-light: #33D7E5;
+  --color-accent-cyan-dark: #00A3B3;
+  --color-accent-light-cyan: #5CE0D2;
+  --color-accent-sky: #E8F8F9;
+  
+  /* === Colors — Backgrounds === */
+  --color-bg-white: #FFFFFF;
+  --color-bg-soft: #F5F9FC;
+  --color-bg-cream: #FDF8F0;
+  --color-bg-light-teal: #F0FAFB;
+  --color-bg-section-alt: #F8FBFD;
+  
+  /* === Colors — Text === */
+  --color-text-dark: #1A1A2E;
+  --color-text-medium: #555770;
+  --color-text-light: #8B8DA3;
+  --color-text-white: #FFFFFF;
+  --color-text-navy: #0A1F44;
+  
+  /* === Colors — Semantic === */
+  --color-gold: #C8A951;
+  --color-gold-light: #E8D48B;
+  --color-success: #28A745;
+  --color-error: #DC3545;
+  --color-warning: #FFC107;
+  --color-whatsapp: #25D366;
+  
+  /* === Gradients === */
+  --gradient-hero: linear-gradient(135deg, #0A1F44 0%, #007B8A 50%, #00C9DB 100%);
+  --gradient-hero-overlay: linear-gradient(180deg, rgba(10,31,68,0.85) 0%, rgba(0,123,138,0.6) 50%, rgba(0,201,219,0.3) 100%);
+  --gradient-card-hover: linear-gradient(135deg, #007B8A 0%, #00C9DB 100%);
+  --gradient-teal-soft: linear-gradient(180deg, #F5F9FC 0%, #E8F8F9 100%);
+  --gradient-cta: linear-gradient(135deg, #007B8A 0%, #00C9DB 100%);
+  --gradient-cta-hover: linear-gradient(135deg, #005F6B 0%, #00A3B3 100%);
+  --gradient-gold: linear-gradient(90deg, #C8A951 0%, #E8D48B 50%, #C8A951 100%);
+  --gradient-navy: linear-gradient(135deg, #0A1F44 0%, #122D5E 100%);
+  --gradient-section-wave: linear-gradient(180deg, transparent 0%, var(--color-bg-soft) 100%);
+  --gradient-glass: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+  
+  /* === Typography === */
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Outfit', 'Inter', sans-serif;
+  --font-cursive: 'Dancing Script', cursive;
+  
+  /* Font Sizes — Fluid with clamp() */
+  --fs-hero: clamp(2.5rem, 5vw + 1rem, 4.5rem);
+  --fs-h1: clamp(2rem, 4vw + 0.5rem, 3.5rem);
+  --fs-h2: clamp(1.75rem, 3vw + 0.5rem, 2.75rem);
+  --fs-h3: clamp(1.35rem, 2.5vw + 0.25rem, 2rem);
+  --fs-h4: clamp(1.15rem, 2vw + 0.15rem, 1.5rem);
+  --fs-h5: clamp(1rem, 1.5vw + 0.1rem, 1.25rem);
+  --fs-body: clamp(0.95rem, 1vw + 0.1rem, 1.125rem);
+  --fs-body-sm: clamp(0.85rem, 0.9vw + 0.1rem, 1rem);
+  --fs-caption: clamp(0.75rem, 0.8vw + 0.1rem, 0.875rem);
+  --fs-cursive: clamp(1.25rem, 2.5vw + 0.25rem, 2rem);
+  --fs-nav: 0.9375rem;
+  --fs-btn: 0.9375rem;
+  
+  /* Font Weights */
+  --fw-light: 300;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-extrabold: 800;
+  
+  /* === Spacing Scale === */
+  --space-2xs: 0.25rem;   /* 4px */
+  --space-xs: 0.5rem;     /* 8px */
+  --space-sm: 0.75rem;    /* 12px */
+  --space-md: 1rem;       /* 16px */
+  --space-lg: 1.5rem;     /* 24px */
+  --space-xl: 2rem;       /* 32px */
+  --space-2xl: 3rem;      /* 48px */
+  --space-3xl: 4rem;      /* 64px */
+  --space-4xl: 6rem;      /* 96px */
+  --space-5xl: 8rem;      /* 128px */
+  
+  /* Section padding */
+  --section-padding-y: clamp(4rem, 8vw, 7rem);
+  --section-padding-x: clamp(1rem, 5vw, 2rem);
+  
+  /* === Layout === */
+  --container-max: 1280px;
+  --container-sm: 960px;
+  --container-xs: 720px;
+  --navbar-height: 80px;
+  --navbar-height-scrolled: 68px;
+  
+  /* === Borders & Radius === */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
+  --radius-full: 9999px;
+  
+  --border-subtle: 1px solid rgba(10, 31, 68, 0.08);
+  --border-light: 1px solid rgba(10, 31, 68, 0.12);
+  --border-teal: 2px solid var(--color-primary-teal);
+  
+  /* === Shadows === */
+  --shadow-sm: 0 1px 3px rgba(10, 31, 68, 0.06), 0 1px 2px rgba(10, 31, 68, 0.04);
+  --shadow-md: 0 4px 12px rgba(10, 31, 68, 0.08), 0 2px 6px rgba(10, 31, 68, 0.04);
+  --shadow-lg: 0 10px 30px rgba(10, 31, 68, 0.1), 0 4px 12px rgba(10, 31, 68, 0.05);
+  --shadow-xl: 0 20px 50px rgba(10, 31, 68, 0.12), 0 8px 20px rgba(10, 31, 68, 0.06);
+  --shadow-2xl: 0 30px 70px rgba(10, 31, 68, 0.15), 0 10px 30px rgba(10, 31, 68, 0.08);
+  --shadow-teal: 0 8px 25px rgba(0, 123, 138, 0.2);
+  --shadow-cyan-glow: 0 0 20px rgba(0, 201, 219, 0.3);
+  --shadow-card-hover: 0 16px 40px rgba(10, 31, 68, 0.12), 0 6px 16px rgba(0, 123, 138, 0.08);
+  --shadow-nav: 0 2px 20px rgba(10, 31, 68, 0.08);
+  
+  /* === Glass Effect === */
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-bg-strong: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(255, 255, 255, 0.3);
+  --glass-blur: 12px;
+  
+  /* === Transitions === */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-smooth: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-spring: 600ms cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --transition-bounce: 700ms cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  
+  /* === Z-Index Scale === */
+  --z-below: -1;
+  --z-base: 1;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-navbar: 1000;
+  --z-overlay: 1100;
+  --z-modal: 1200;
+  --z-toast: 1300;
+  --z-whatsapp: 1400;
+  --z-loader: 9999;
+}
+
+/* ---- Base Body Styles ---- */
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-regular);
+  color: var(--color-text-dark);
+  background-color: var(--color-bg-white);
+  line-height: 1.7;
+}
+
+/* ---- Heading Base Styles ---- */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  color: var(--color-primary-navy);
+  font-weight: var(--fw-bold);
+}
+
+h1 { font-size: var(--fs-h1); }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); }
+h4 { font-size: var(--fs-h4); }
+h5 { font-size: var(--fs-h5); }
+
+/* Hero uses Playfair */
+.heading-serif {
+  font-family: var(--font-heading);
+}
+
+/* ---- Cursive Accent Text ---- */
+.text-cursive {
+  font-family: var(--font-cursive);
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-cursive);
+}
+
+/* ---- Container ---- */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--section-padding-x);
+  padding-right: var(--section-padding-x);
+}
+
+.container--sm {
+  max-width: var(--container-sm);
+}
+
+.container--xs {
+  max-width: var(--container-xs);
+}
+
+/* ---- Section Base ---- */
+.section {
+  padding-top: var(--section-padding-y);
+  padding-bottom: var(--section-padding-y);
+  position: relative;
+}
+
+.section--alt {
+  background-color: var(--color-bg-soft);
+}
+
+.section--cream {
+  background-color: var(--color-bg-cream);
+}
+
+.section--teal-soft {
+  background: var(--gradient-teal-soft);
+}
+
+.section--navy {
+  background: var(--gradient-navy);
+  color: var(--color-text-white);
+}
+
+.section--navy h2,
+.section--navy h3,
+.section--navy h4 {
+  color: var(--color-text-white);
+}
+
+/* ---- Wave Section Divider ---- */
+.wave-divider {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.wave-divider svg {
+  display: block;
+  width: calc(100% + 2px);
+  height: 60px;
+}
+
+.wave-divider--top {
+  top: -1px;
+  bottom: auto;
+  transform: rotate(180deg);
+}
+
+/* ---- Button Styles ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  padding: 0.85rem 2rem;
+  font-family: var(--font-body);
+  font-size: var(--fs-btn);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.02em;
+  border-radius: var(--radius-full);
+  transition: all var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.btn--primary {
+  background: var(--gradient-cta);
+  color: var(--color-text-white);
+  box-shadow: var(--shadow-teal);
+}
+
+.btn--primary:hover {
+  background: var(--gradient-cta-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-cyan-glow), var(--shadow-lg);
+}
+
+.btn--primary:active {
+  transform: translateY(0);
+}
+
+/* Shimmer animation on button */
+.btn--primary::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.6s ease;
+}
+
+.btn--primary:hover::after {
+  left: 100%;
+}
+
+.btn--outline {
+  background: transparent;
+  color: var(--color-primary-teal);
+  border: 2px solid var(--color-primary-teal);
+}
+
+.btn--outline:hover {
+  background: var(--color-primary-teal);
+  color: var(--color-text-white);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-teal);
+}
+
+.btn--white {
+  background: var(--color-bg-white);
+  color: var(--color-primary-navy);
+  box-shadow: var(--shadow-md);
+}
+
+.btn--white:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.btn--sm {
+  padding: 0.6rem 1.4rem;
+  font-size: var(--fs-caption);
+}
+
+.btn--lg {
+  padding: 1rem 2.5rem;
+  font-size: var(--fs-body);
+}
+
+/* ---- Card Base ---- */
+.card {
+  background: var(--color-bg-white);
+  border-radius: var(--radius-lg);
+  border: var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-smooth);
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: rgba(0, 123, 138, 0.15);
+}
+
+.card--glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+}
+
+/* ---- Scrollbar Styling ---- */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-soft);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary-teal);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary-navy);
+}
+
+/* ---- Page Transition ---- */
+.page-wrapper {
+  min-height: 100vh;
+}
+
+/* ---- Responsive Typography Adjustment ---- */
+@media (max-width: 768px) {
+  :root {
+    --navbar-height: 68px;
+    --section-padding-y: clamp(3rem, 6vw, 5rem);
+  }
+}

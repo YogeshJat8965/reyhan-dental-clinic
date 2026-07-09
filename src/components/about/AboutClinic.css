@@ -1,0 +1,73 @@
+/* ============================================
+   About Clinic Section (About Page)
+   ============================================ */
+
+.about-story {
+  padding: var(--space-5xl) var(--section-padding-x);
+  background-color: var(--color-bg-white);
+}
+
+.about-story__inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4xl);
+  align-items: center;
+}
+
+.about-story__content {
+  display: flex;
+  flex-direction: column;
+}
+
+.about-story__text {
+  font-size: var(--fs-body);
+  color: var(--color-text-medium);
+  line-height: 1.8;
+  margin-bottom: var(--space-lg);
+}
+
+.about-story__text:last-of-type {
+  margin-bottom: var(--space-2xl);
+}
+
+.about-story__images {
+  position: relative;
+  width: 100%;
+}
+
+.about-story__img-main {
+  width: 90%;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  margin-left: auto;
+  display: block;
+}
+
+.about-story__img-float {
+  position: absolute;
+  bottom: -40px;
+  left: 0;
+  width: 50%;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-2xl);
+  border: 10px solid var(--color-bg-white);
+}
+
+@media (max-width: 992px) {
+  .about-story__inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-5xl);
+  }
+
+  .about-story__img-main {
+    width: 100%;
+  }
+
+  .about-story__img-float {
+    bottom: -30px;
+    left: 20px;
+    width: 60%;
+  }
+}

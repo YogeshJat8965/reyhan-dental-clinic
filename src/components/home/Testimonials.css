@@ -1,0 +1,113 @@
+/* ============================================
+   Testimonials Section
+   ============================================ */
+
+.testimonials-sec {
+  padding: var(--space-5xl) var(--section-padding-x);
+  background-color: var(--color-bg-light);
+  overflow: hidden;
+}
+
+.testi__track-wrap {
+  width: 100%;
+  overflow-x: auto;
+  padding: var(--space-md) 0 var(--space-2xl);
+  scrollbar-width: none; 
+  -ms-overflow-style: none;
+}
+
+.testi__track-wrap::-webkit-scrollbar {
+  display: none;
+}
+
+.testi__track {
+  display: flex;
+  gap: var(--space-xl);
+  width: max-content;
+  /* Scroll right to left slowly */
+  animation: slowScrollTesti 40s linear infinite;
+}
+
+.testi__track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes slowScrollTesti {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(-50% - (var(--space-xl) / 2))); }
+}
+
+.testi-card {
+  width: 350px;
+  background: var(--color-bg-white);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(10, 31, 68, 0.05);
+  display: flex;
+  flex-direction: column;
+}
+
+.testi-card__stars {
+  color: #FFC107;
+  font-size: 1.2rem;
+  margin-bottom: var(--space-sm);
+  letter-spacing: 2px;
+}
+
+.testi-card__text {
+  font-size: var(--fs-body-sm);
+  color: var(--color-text-dark);
+  font-style: italic;
+  line-height: 1.6;
+  margin-bottom: var(--space-lg);
+  flex-grow: 1;
+}
+
+.testi-card__user {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  border-top: 1px solid rgba(10, 31, 68, 0.1);
+  padding-top: var(--space-md);
+}
+
+.testi-card__avatar {
+  width: 50px;
+  height: 50px;
+  background: var(--gradient-cta);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-white);
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: 1.25rem;
+}
+
+.testi-card__info {
+  display: flex;
+  flex-direction: column;
+}
+
+.testi-card__name {
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary-navy);
+  font-size: 1rem;
+}
+
+.testi-card__country {
+  font-size: var(--fs-caption);
+  color: var(--color-text-medium);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+@media (max-width: 600px) {
+  .testi-card {
+    width: 300px;
+  }
+}

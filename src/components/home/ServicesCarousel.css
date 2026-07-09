@@ -1,0 +1,114 @@
+/* ============================================
+   Services Carousel Section
+   ============================================ */
+
+.services-sec {
+  padding: var(--space-5xl) 0;
+  background-color: var(--color-bg-light);
+  overflow: hidden;
+}
+
+/* We only pad the header to allow carousel to bleed off edge */
+.services-sec__header {
+  padding: 0 var(--section-padding-x);
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+.services-sec__track-wrap {
+  width: 100%;
+  overflow-x: auto;
+  padding: var(--space-xl) var(--section-padding-x) var(--space-3xl);
+  /* Hide scrollbar for clean look */
+  scrollbar-width: none; 
+  -ms-overflow-style: none;
+}
+
+.services-sec__track-wrap::-webkit-scrollbar {
+  display: none;
+}
+
+.services-sec__track {
+  display: flex;
+  gap: var(--space-xl);
+  width: max-content;
+  /* Optional: we can animate it or leave it as horizontal scroll */
+  animation: slowScroll 40s linear infinite;
+}
+
+.services-sec__track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes slowScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(-50% - (var(--space-xl) / 2))); }
+}
+
+/* Service Card */
+.service-card {
+  width: 320px;
+  background: var(--color-bg-white);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-md);
+  transition: all var(--transition-smooth);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(10, 31, 68, 0.05);
+}
+
+.service-card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-xl);
+  border-color: rgba(0, 201, 219, 0.3);
+}
+
+.service-card__icon {
+  font-size: 2.5rem;
+  margin-bottom: var(--space-md);
+  background: var(--gradient-cta);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+.service-card__title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: var(--fw-bold);
+  color: var(--color-primary-navy);
+  margin-bottom: var(--space-sm);
+}
+
+.service-card__desc {
+  font-size: var(--fs-body-sm);
+  color: var(--color-text-medium);
+  line-height: 1.6;
+  margin-bottom: var(--space-lg);
+  flex-grow: 1;
+}
+
+.service-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  color: var(--color-primary-teal);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-body-sm);
+  text-decoration: none;
+  transition: gap var(--transition-smooth);
+  margin-top: auto;
+}
+
+.service-card:hover .service-card__link {
+  gap: var(--space-md);
+}
+
+@media (max-width: 600px) {
+  .service-card {
+    width: 280px;
+    padding: var(--space-lg);
+  }
+}

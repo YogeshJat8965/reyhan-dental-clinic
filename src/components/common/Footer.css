@@ -1,0 +1,263 @@
+/* ============================================
+   Footer — Reyhan Dental Clinic
+   ============================================ */
+
+.footer {
+  background: var(--color-primary-navy);
+  color: rgba(255, 255, 255, 0.8);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Decorative wave top */
+.footer__wave {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.footer__wave svg {
+  display: block;
+  width: calc(100% + 2px);
+  height: 55px;
+  fill: var(--color-bg-white);
+}
+
+.footer__main {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  gap: var(--space-2xl);
+  padding: calc(var(--space-5xl) + 20px) var(--section-padding-x) var(--space-3xl);
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+/* ---- Column 1: Brand ---- */
+.footer__brand {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.footer__logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  text-decoration: none;
+}
+
+.footer__logo-img {
+  height: 50px;
+  width: auto;
+  border-radius: var(--radius-sm);
+}
+
+.footer__logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.footer__logo-name {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: var(--fw-bold);
+  color: var(--color-text-white);
+  letter-spacing: 0.02em;
+}
+
+.footer__logo-subtitle {
+  font-size: 0.6rem;
+  font-weight: var(--fw-medium);
+  color: var(--color-accent-cyan);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+.footer__description {
+  font-size: var(--fs-body-sm);
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.footer__socials {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.footer__social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--color-text-white);
+  font-size: 1.1rem;
+  transition: all var(--transition-smooth);
+  text-decoration: none;
+}
+
+.footer__social-link:hover {
+  background: var(--gradient-cta);
+  border-color: transparent;
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-teal);
+}
+
+/* ---- Column Titles ---- */
+.footer__column-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: var(--fw-semibold);
+  color: var(--color-text-white);
+  margin-bottom: var(--space-lg);
+  position: relative;
+  padding-bottom: var(--space-sm);
+}
+
+.footer__column-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 35px;
+  height: 2px;
+  background: var(--gradient-cta);
+  border-radius: var(--radius-full);
+}
+
+/* ---- Links Lists ---- */
+.footer__links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.footer__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  color: rgba(255, 255, 255, 0.6);
+  font-size: var(--fs-body-sm);
+  text-decoration: none;
+  transition: all var(--transition-smooth);
+}
+
+.footer__link:hover {
+  color: var(--color-accent-cyan);
+  padding-left: var(--space-xs);
+}
+
+.footer__link-arrow {
+  font-size: 0.7rem;
+  opacity: 0;
+  transition: all var(--transition-smooth);
+  transform: translateX(-5px);
+}
+
+.footer__link:hover .footer__link-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ---- Column 4: Contact ---- */
+.footer__contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.footer__contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  font-size: var(--fs-body-sm);
+}
+
+.footer__contact-icon {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.footer__contact-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.footer__contact-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.4);
+  font-weight: var(--fw-medium);
+}
+
+.footer__contact-value {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.footer__contact-value a {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.footer__contact-value a:hover {
+  color: var(--color-accent-cyan);
+}
+
+/* ---- Bottom Bar ---- */
+.footer__bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: var(--space-lg) var(--section-padding-x);
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--fs-caption);
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.footer__copyright {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+}
+
+.footer__bottom-tagline {
+  font-family: var(--font-cursive);
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 992px) {
+  .footer__main {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2xl) var(--space-xl);
+  }
+}
+
+@media (max-width: 600px) {
+  .footer__main {
+    grid-template-columns: 1fr;
+    gap: var(--space-2xl);
+    padding-top: calc(var(--space-4xl) + 20px);
+  }
+
+  .footer__bottom {
+    flex-direction: column;
+    gap: var(--space-sm);
+    text-align: center;
+  }
+}

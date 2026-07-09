@@ -1,0 +1,86 @@
+/* ============================================
+   Brand Marquee Section
+   ============================================ */
+
+.brands-sec {
+  padding: var(--space-2xl) 0;
+  background-color: var(--color-bg-light);
+  border-top: 1px solid rgba(10, 31, 68, 0.05);
+}
+
+.brands__title {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: var(--fs-body-sm);
+  color: var(--color-text-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  margin-bottom: var(--space-xl);
+  font-weight: var(--fw-semibold);
+}
+
+.brands__track-wrap {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Gradient fade on edges */
+.brands__track-wrap::before,
+.brands__track-wrap::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 150px;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.brands__track-wrap::before {
+  left: 0;
+  background: linear-gradient(to right, var(--color-bg-light), transparent);
+}
+
+.brands__track-wrap::after {
+  right: 0;
+  background: linear-gradient(to left, var(--color-bg-light), transparent);
+}
+
+.brands__track {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4xl);
+  width: max-content;
+  animation: scrollBrands 30s linear infinite;
+}
+
+@keyframes scrollBrands {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(-50% - (var(--space-4xl) / 2))); }
+}
+
+.brands__item {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: var(--fw-bold);
+  color: rgba(10, 31, 68, 0.3);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: color var(--transition-smooth);
+}
+
+.brands__item:hover {
+  color: var(--color-primary-navy);
+}
+
+@media (max-width: 768px) {
+  .brands__track-wrap::before,
+  .brands__track-wrap::after {
+    width: 50px;
+  }
+  
+  .brands__item {
+    font-size: 1.5rem;
+  }
+}

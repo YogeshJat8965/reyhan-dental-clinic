@@ -1,0 +1,105 @@
+/* ============================================
+   CTA Banner — Reusable
+   ============================================ */
+
+.cta-banner {
+  position: relative;
+  padding: var(--space-3xl) var(--section-padding-x);
+  background: var(--gradient-hero);
+  overflow: hidden;
+}
+
+/* Decorative background pattern */
+.cta-banner::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -10%;
+  width: 400px;
+  height: 400px;
+  border-radius: var(--radius-full);
+  background: rgba(0, 201, 219, 0.08);
+  pointer-events: none;
+}
+
+.cta-banner::after {
+  content: '';
+  position: absolute;
+  bottom: -30%;
+  left: -5%;
+  width: 300px;
+  height: 300px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.03);
+  pointer-events: none;
+}
+
+.cta-banner__inner {
+  max-width: var(--container-sm);
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.cta-banner__cursive {
+  font-family: var(--font-cursive);
+  font-size: 1.5rem;
+  color: var(--color-accent-cyan);
+  display: block;
+  margin-bottom: var(--space-xs);
+}
+
+.cta-banner__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold);
+  color: var(--color-text-white);
+  margin-bottom: var(--space-md);
+  line-height: 1.25;
+}
+
+.cta-banner__subtitle {
+  font-size: var(--fs-body);
+  color: rgba(255, 255, 255, 0.75);
+  max-width: 500px;
+  margin: 0 auto var(--space-xl);
+  line-height: 1.7;
+}
+
+.cta-banner__actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.cta-banner__phone {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-medium);
+}
+
+.cta-banner__phone a {
+  color: var(--color-text-white);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.cta-banner__phone a:hover {
+  color: var(--color-accent-cyan);
+}
+
+@media (max-width: 600px) {
+  .cta-banner {
+    padding: var(--space-2xl) var(--section-padding-x);
+  }
+  
+  .cta-banner__actions {
+    flex-direction: column;
+  }
+}
