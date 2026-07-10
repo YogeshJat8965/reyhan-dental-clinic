@@ -114,4 +114,8 @@
   .tourism-banner__title {
     font-size: 2rem;
   }
+  
+  .tourism-banner__content {
+    padding: var(--space-xl) var(--space-lg);
+  }
 }

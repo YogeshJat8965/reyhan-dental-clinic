@@ -98,7 +98,7 @@
   --space-5xl: 8rem;      /* 128px */
   
   /* Section padding */
-  --section-padding-y: clamp(4rem, 8vw, 7rem);
+  --section-padding-y: clamp(2.5rem, 5vw, 4rem);
   --section-padding-x: clamp(1rem, 5vw, 2rem);
   
   /* === Layout === */

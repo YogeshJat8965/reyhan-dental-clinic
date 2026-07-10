@@ -5,6 +5,7 @@
 .services-page-list {
   padding: var(--space-5xl) 0;
   background-color: var(--color-bg-white);
+  overflow-x: hidden;
 }
 
 .services-page__container {

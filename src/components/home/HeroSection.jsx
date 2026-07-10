@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import siteConfig from '../../data/siteConfig';
 import { useCountUp } from '../../hooks/useCountUp';
+import reyhanVideo from '../../assets/reyhan.mp4';
 import './HeroSection.css';
 
 const StatItem = ({ stat }) => {
@@ -17,22 +18,18 @@ const StatItem = ({ stat }) => {
 };
 
 const HeroSection = () => {
-  const scrollToNext = (e) => {
-    e.preventDefault();
-    const nextSection = document.getElementById('about-mini');
-    if (nextSection) {
-      nextSection.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   return (
     <section className="hero">
-      {/* Background Image & Overlay */}
-      <img 
-        src="/images/clinic/clinic-hero.png" 
-        alt="Premium Dental Clinic" 
+      {/* Background Video & Overlay */}
+      <video
+        autoPlay
+        loop
+        muted
+        playsInline
         className="hero__bg"
-      />
+      >
+        <source src={reyhanVideo} type="video/mp4" />
+      </video>
       <div className="hero__overlay" />
 
       {/* Content */}
@@ -51,19 +48,11 @@ const HeroSection = () => {
           <a href={siteConfig.social.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn--primary btn--lg">
             Book Free Consultation
           </a>
-          <Link to="/pricing" className="btn btn--outline btn--white btn--lg" style={{ borderColor: 'rgba(255,255,255,0.5)', color: 'white' }}>
+          <Link to="/pricing" className="btn btn--white btn--lg" style={{ color: 'var(--color-primary-navy)' }}>
             Explore Packages
           </Link>
         </div>
       </div>
-
-      {/* Scroll Indicator */}
-      <a href="#about-mini" className="hero__scroll" onClick={scrollToNext}>
-        Scroll
-        <svg className="hero__scroll-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <polyline points="6 9 12 15 18 9" />
-        </svg>
-      </a>
 
       {/* Floating Stats */}
       <div className="hero__stats animate-on-scroll animate-fade-up is-visible stagger-5">

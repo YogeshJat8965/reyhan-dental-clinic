@@ -13,7 +13,8 @@ const galleryItems = [
   { id: 5, type: 'clinic', src: '/images/clinic/clinic-hero.png', alt: 'Modern Clinic Interior' },
   { id: 6, type: 'clinic', src: '/images/services/services-hero.png', alt: 'Advanced Treatment Room' },
   { id: 7, type: 'clinic', src: '/images/services/smile-design.jpg', alt: 'Digital Smile Design' },
-  { id: 8, type: 'clinic', src: '/images/doctors/dr-merve.png', alt: 'Our Specialist Team' },
+  { id: 8, type: 'clinic', src: '/images/doctors/dr-merve.png', alt: 'Dr. Merve Kandemir', alignTop: true },
+  { id: 81, type: 'clinic', src: '/images/doctors/dr-nasrat.png', alt: 'Dr. Nasrat', alignTop: true },
   
   // Hotels & Transfers
   { id: 9, type: 'hotel-transfer', src: '/images/hotel/5-star.png', alt: '5-Star Luxury Partner Hotel' },
@@ -87,7 +88,12 @@ const FullGallery = () => {
               className="gallery__item animate-fade-up"
               onClick={() => setLightboxImg(item.src)}
             >
-              <img src={item.src} alt={item.alt} className="gallery__img" loading="lazy" />
+              <img 
+                src={item.src} 
+                alt={item.alt} 
+                className={`gallery__img ${item.alignTop ? 'gallery__img--top' : ''}`} 
+                loading="lazy" 
+              />
               <div className="gallery__overlay">
                 <span className="gallery__icon">🔍</span>
                 <span className="gallery__title">{item.alt}</span>
